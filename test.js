@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict')
+const simulate=require('./model')
+const p={users:100,paid:10,price:10,adoption:100,requests:100,input:10000,output:0,cache:0,cachedRate:10,inA:0.1,inB:0.5,outA:1,outB:5,other:10,share:50,target:60,quality:90,passA:80,passB:100}
+const s=simulate(p)
+assert.equal(s.calls,10000)
+assert.equal(s.revenue,100)
+assert.equal(s.best.share,50)
+assert.equal(s.current.breakEven,4)
+assert.equal(s.current.floor,10)
+assert.equal(simulate({...p,price:0}).current.margin,null)
+assert.equal(simulate({...p,quality:91}).best,undefined)
+assert.ok(Math.abs(simulate({...p,cache:100}).low.inference-1)<1e-10)
+assert.equal(simulate({...p,users:0}).best,undefined)
+console.log('9 assertions passed')
+

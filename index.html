@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Economics · Riccardo Capperucci</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4vw 44px;max-width:1450px;background:#f6f2e9;color:#262622;font:15px/1.5 system-ui}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #25251f;padding:22px 0;margin-bottom:32px}
+header,small,summary,.label{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.07em;color:#a1371e}
+h1,h2,h3,p{margin:0}h1,h2,h3,.number{font:400 28px/1.12 Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(38px,5vw,68px);margin-bottom:10px}
+h2{font-size:25px}p{color:#625e54}button,input,select{font:inherit;color:inherit;border:1px solid #bdb8ae;border-radius:6px;padding:9px 12px;background:#fffcf6;max-width:100%}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#ad3918}button.primary{color:white;background:#ad3918;border-color:#ad3918}
+nav{margin:26px 0 18px}.layout{display:grid;grid-template-columns:minmax(320px, .85fr) minmax(0,1.65fr);gap:22px;align-items:start}
+section,article,aside{background:#fffcf6;border:1px solid #ded9cd;border-radius:12px;padding:24px;margin-bottom:16px}
+aside{background:#242824;color:#fffdf6}aside small{color:#ffac8c}aside p{color:#e1ddd2}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0 20px}
+label{display:block;color:#57564d;font-size:13px}input{display:block;width:100%;margin-top:5px;color:#262622;background:white;font-size:16px;font-variant-numeric:tabular-nums}input:invalid{border:2px solid #b33}
+details{border-top:1px solid #ddd6ca;padding:14px 0 0;margin-top:12px}summary{margin-bottom:8px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 24px}.number{font-size:clamp(23px,3vw,42px);margin:7px 0;overflow-wrap:anywhere}
+.track{height:13px;overflow:hidden;border-radius:3px;background:#e8e4da;display:flex;margin:8px 0 18px}
+.track i{background:#b44925}.track i:nth-child(2){background:#cbb79a}.track i:last-child{background:#387262}
+.legend{display:flex;flex-wrap:wrap;gap:16px;color:#625e54;font-size:13px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;background:#b44925;margin-right:6px}.legend span:nth-child(2):before{background:#cbb79a}.legend span:last-child:before{background:#387262}
+#mix{accent-color:#c04925;padding:0;margin:20px 0 6px}
+#recommend{background:#ede8d9;border:0}#recommend h2{margin:6px 0 10px}
+#apply{margin-top:12px}footer{margin-top:12px}strong{font-variant-numeric:tabular-nums}
+@media(max-width:850px){.layout{grid-template-columns:1fr}section,aside,article{padding:18px}.metrics{grid-template-columns:1fr 1fr}.number{font-size:27px}.inputs{display:contents}#market{order:1}#outcomes{order:2}#pricing{order:3}nav{justify-content:flex-start}.row{gap:5px}}
+</style></head>
+<body><header><span>Riccardo Capperucci &nbsp; / &nbsp; Product lab 03</span><span>Offline simulator · EUR</span></header>
+<h1>AI Product Economics</h1><p>How much premium inference can a subscription afford? Test a month of usage against your margin and quality targets.</p>
+<nav><select id="scenario" aria-label="Scenario"><option>Team assistant</option><option>Heavy usage</option><option>Enterprise review</option></select><div class="row"><button id="reset">Reset</button><button class="primary" id="save">Export decision ↓</button></div></nav>
+<div class="layout"><div class="inputs">
+<section id="market"><small>01 / Business model</small><div class="fields" id="demand"></div>
+<details><summary>Usage &amp; cache assumptions</summary><div class="fields" id="usage"></div></details>
+<details open><summary>Launch criteria</summary><div class="fields" id="goals"></div></details></section>
+<section id="pricing"><small>03 / Model assumptions</small><p>Illustrative euro rates per million tokens. Replace with your own prices and pass rates.</p><div class="fields" id="models"></div></section>
+</div><div id="outcomes">
+<aside aria-live="polite"><small>Monthly economics</small><div class="metrics" id="metrics"></div><p id="economy"></p></aside>
+<article><div class="row"><h2>Route to premium</h2><strong id="percent"></strong></div>
+<input type="range" min="0" max="100" step="1" id="mix" aria-label="Premium request share"><div class="row"><label for="mix">All standard</label><label for="mix">All premium</label></div>
+<div id="bars" style="margin-top:23px"></div><div class="legend"><span>Inference</span><span>Other costs</span><span>Gross profit</span></div></article>
+<article id="recommend"><small>Decision / Lowest cost that meets both targets</small><h2 id="decision"></h2><p id="detail"></p><button id="apply">Apply recommendation</button></article>
+</div></div>
+<footer><p><a style="color:#a1371e" href="https://rihard0.github.io/Portfolio/">Riccardo Capperucci</a> · <a style="color:#a1371e" href="https://github.com/rihard0/ai-product-economics">Source and calculations</a></p><details><summary>Method and limitations</summary><p>Adoption and paid conversion are independent shares of all monthly users. Free users can generate costs. Revenue equals paying users × monthly price. Inference costs use blended input and output prices, with a discount only on eligible cached input. Other cost of service is fixed for the month. Break-even holds usage constant. Gross margin excludes acquisition, tax and R&amp;D. Each bar uses the same scale, with losses shown in the margin label.</p><p>Routing is simulated in 1% steps. Pass rates assume random allocation and comparable tasks. Validate them on representative work before launch. The examples contain fictional prices and quality assumptions. Nothing is sent to a server.</p></details></footer>
+<script src="model.js"></script><script src="ui.js"></script></body></html>
+
+
